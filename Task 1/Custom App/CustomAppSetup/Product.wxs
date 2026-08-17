@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+
+  <Product Id="*"
+           Name="UnitConverter Setup"
+           Language="1033"
+           Version="1.0.0.0"
+           Manufacturer="SwinburneStudent"
+           UpgradeCode="5A6B7C8D-9E0F-1234-B5C6-D7E8F9A0B1C2">
+
+    <Package InstallerVersion="200"
+             Compressed="yes"
+             InstallScope="perMachine"
+             Description="UnitConverter Windows Installer Package"
+             Manufacturer="SwinburneStudent" />
+
+    <!-- Prevent downgrade installations -->
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+
+    <!-- Embed the cabinet file inside the .msi -->
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- ===================== DIRECTORY STRUCTURE ===================== -->
+    <!--
+      TARGETDIR        → root of the target machine
+      ProgramFilesFolder → C:\Program Files\
+      INSTALLFOLDER      → C:\Program Files\UnitConverter\
+    -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="UnitConverter" />
+      </Directory>
+    </Directory>
+
+    <!-- ===================== COMPONENTS ===================== -->
+    <!--
+      MainExecutable: installs UnitConverterApp.exe as the KeyPath.
+      $(var.CustomApp.TargetPath) resolves via the ProjectReference in .wixproj.
+
+      AppConfig: installs the runtime config required for .NET 4.8.
+      Both components are placed in INSTALLFOLDER.
+    -->
+    <DirectoryRef Id="INSTALLFOLDER">
+
+      <!-- Primary executable component -->
+      <Component Id="MainExecutable" Guid="8B9C0D1E-2F3A-4B5C-6D7E-8F9A0B1C2D3E">
+        <File Id="UnitConverterEXE"
+              Source="$(var.CustomApp.TargetPath)"
+              KeyPath="yes" />
+      </Component>
+
+      <!-- App.config runtime configuration component -->
+      <Component Id="AppConfig" Guid="9C0D1E2F-3A4B-5C6D-7E8F-9A0B1C2D3E4F">
+        <File Id="UnitConverterConfig"
+              Source="$(var.CustomApp.TargetPath).config"
+              KeyPath="yes" />
+      </Component>
+
+    </DirectoryRef>
+
+    <!-- ===================== FEATURES ===================== -->
+    <!--
+      ProductFeature is the default install feature (Level="1").
+      Both the executable and its config are included.
+    -->
+    <Feature Id="ProductFeature" Title="UnitConverter" Level="1">
+      <ComponentRef Id="MainExecutable" />
+      <ComponentRef Id="AppConfig" />
+    </Feature>
+
+  </Product>
+</Wix>

@@ -1,0 +1,7 @@
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\bin\Debug\UnitConverterApp.exe.config
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\bin\Debug\UnitConverterApp.exe
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\bin\Debug\UnitConverterApp.pdb
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\obj\Debug\CustomApp.csproj.AssemblyReference.cache
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\obj\Debug\CustomApp.csproj.CoreCompileInputs.cache
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\obj\Debug\UnitConverterApp.exe
+C:\Users\khubi.GAURANG\source\repos\Task 1\CustomApp\obj\Debug\UnitConverterApp.pdb

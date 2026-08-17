@@ -1,0 +1,7 @@
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\bin\Debug\SampleApp.exe.config
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\bin\Debug\SampleApp.exe
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\bin\Debug\SampleApp.pdb
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\obj\Debug\SampleApp.csproj.AssemblyReference.cache
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\obj\Debug\SampleApp.csproj.CoreCompileInputs.cache
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\obj\Debug\SampleApp.exe
+C:\Users\khubi.GAURANG\source\repos\Task 1\SampleApp\obj\Debug\SampleApp.pdb
