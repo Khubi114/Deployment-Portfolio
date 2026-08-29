@@ -1,0 +1,47 @@
+@model KhubisWebApp.Models.ConverterModel
+@{
+    ViewData["Title"] = "Unit Converter";
+}
+
+<h2 class="mb-4">Unit Converter</h2>
+<p class="text-muted">Convert between temperature, distance, and weight units. This demonstrates custom application logic beyond the default template.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form asp-action="Convert" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Category</label>
+                        <select asp-for="Category" class="form-select">
+                            <option value="temperature">Temperature (°C / °F / K)</option>
+                            <option value="distance">Distance (km / miles / metres)</option>
+                            <option value="weight">Weight (kg / pounds / grams)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Value" class="form-label fw-bold">Value</label>
+                        <input asp-for="Value" class="form-control" placeholder="Enter numeric value" />
+                        <span asp-validation-for="Value" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="FromUnit" class="form-label fw-bold">Convert From</label>
+                        <input asp-for="FromUnit" class="form-control" placeholder="e.g. celsius, km, kg" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Convert</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    @if (Model.Result != null)
+    {
+        <div class="col-md-6">
+            <div class="card border-success shadow-sm h-100">
+                <div class="card-header bg-success text-white fw-bold">Result</div>
+                <div class="card-body d-flex align-items-center">
+                    <p class="fs-5 mb-0 font-monospace">@Model.Result</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>

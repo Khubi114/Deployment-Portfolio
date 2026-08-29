@@ -1,0 +1,54 @@
+@model KhubisWebApp.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- Hero Section -->
+<div class="hero-section text-center text-white py-5 mb-4"
+     style="background: linear-gradient(135deg, #101828 0%, #1a3a6b 100%); border-radius: 8px;">
+    <h1 class="display-4 fw-bold">@Model.Title</h1>
+    <p class="lead mb-2">@Model.Description</p>
+    <p class="text-info small mb-3">Deployed to Azure App Service · .NET 8 LTS · ASP.NET Core MVC</p>
+    <span class="badge bg-success px-3 py-2 fs-6">&#9679; LIVE — Azure App Service</span>
+</div>
+
+<!-- Feature Cards -->
+<div class="row g-4 mb-4">
+    @foreach (var feature in Model.Features)
+    {
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <p class="card-text text-muted">@feature</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- Deployment Info -->
+<div class="card border-primary mb-4">
+    <div class="card-header bg-primary text-white fw-bold">Deployment Information</div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Deployed On</dt>
+            <dd class="col-sm-9">@Model.DeployedOn</dd>
+            <dt class="col-sm-3">Azure URL</dt>
+            <dd class="col-sm-9">
+                <a href="@Model.AzureUrl" target="_blank" class="text-primary">@Model.AzureUrl</a>
+            </dd>
+            <dt class="col-sm-3">Unit</dt>
+            <dd class="col-sm-9">SWE40006 Software Deployment and Evolution</dd>
+            <dt class="col-sm-3">Task</dt>
+            <dd class="col-sm-9">Deployment Portfolio Task 2 — Credit Level (Task 2.2)</dd>
+        </dl>
+    </div>
+</div>
+
+<!-- Try the Converter -->
+<div class="text-center mt-4">
+    <a asp-controller="Converter" asp-action="Index" class="btn btn-primary btn-lg me-3">
+        Try the Unit Converter
+    </a>
+    <a asp-action="Privacy" class="btn btn-outline-secondary btn-lg">Privacy Policy</a>
+</div>
